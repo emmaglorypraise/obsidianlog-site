@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ObsidianLog — Permanent, tamper-proof log archival on Sia</title>
+  <meta name="description" content="ObsidianLog encrypts, compresses, and hash-chains your logs before archiving them to Sia's decentralized storage network. Cheap enough to keep forever, and provably untouched.">
+
+  <link rel="icon" href="assets/obsidianlog-mark-icon.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="wrap">
+      <a href="#" class="nav-logo"><img src="assets/obsidianlog-wordmark-dark.png" alt="ObsidianLog"></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#why">Why ObsidianLog</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="https://docs.obsidianlog.com">Docs</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta nav-mobile-hide">
+        <a class="btn btn-secondary" href="https://github.com/emmaglorypraise/ObsidianLog">GitHub</a>
+        <a class="btn btn-primary" href="https://docs.obsidianlog.com/get-started/quickstart">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Archive your logs like <span class="accent-word">obsidian</span> — permanent, and provably untouched.</h1>
+        <p class="hero-sub">ObsidianLog encrypts, compresses, and hash-chains your logs before archiving them to Sia's decentralized storage network, so old logs cost next to nothing to keep, and you can prove nothing was quietly changed or deleted.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://docs.obsidianlog.com/get-started/quickstart">Get Started</a>
+          <a class="btn btn-secondary" href="https://github.com/emmaglorypraise/ObsidianLog">View on GitHub</a>
+        </div>
+      </div>
+      <div class="fracture-wrap" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none">
+          <polygon points="200,40 320,110 340,230 250,360 120,340 60,200" fill="#101018"></polygon>
+          <polygon points="200,40 320,110 260,180" fill="#1c1c28"></polygon>
+          <polygon points="120,340 250,360 190,260" fill="#15151f"></polygon>
+          <polygon points="60,200 120,340 190,260 130,190" fill="#131320"></polygon>
+          <polygon points="260,180 340,230 250,360 190,260" fill="#191925"></polygon>
+          <line class="glow-edge" x1="200" y1="40" x2="320" y2="110" stroke="#8b7fff" stroke-width="1.5"></line>
+          <line class="glow-edge" x1="60" y1="200" x2="120" y2="340" stroke="#8b7fff" stroke-width="1.5"></line>
+          <line class="glow-edge" x1="260" y1="180" x2="190" y2="260" stroke="#5b4fe9" stroke-width="1"></line>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT IS IT ============ -->
+  <section class="section">
+    <div class="wrap intro">
+      <p>Every application and server you run produces logs constantly. Tools like Datadog and Elastic are great for watching them <strong>right now</strong>, but they charge by the gigabyte and by the month, so once logs aren't being actively watched anymore, most teams just delete them, even though audits, incident investigations, and compliance rules often call for keeping them much longer.</p>
+      <p><strong>ObsidianLog gives your old logs a permanent, cheap home</strong> — encrypted before they ever leave your machine, so only you can read them, and cryptographically chained together, so you can prove later that nothing was quietly changed or deleted. Your day-to-day monitoring stays exactly as it is. ObsidianLog is just where logs go once you're done watching them in real time.</p>
+    </div>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Why teams choose ObsidianLog</h2>
+      </div>
+      <div class="grid-features">
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <h3>Encrypted before it leaves your machine</h3>
+          <p>AES-256-GCM, with a key you generate and hold yourself. It's never sent to Sia, to a storage host, or to us.</p>
+        </div>
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3>Provably untouched</h3>
+          <p>Every entry is SHA-256 hash-chained to the one before it. Run <code>obsidianlog verify</code> any time and know immediately if anything was altered.</p>
+        </div>
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5m0 14h16M8 15l3-3 3 2 4-6"/></svg>
+          <h3>Cheap enough to keep forever</h3>
+          <p>A fraction of what equivalent storage costs on Datadog, Elastic, or AWS, so nothing has to get deleted just to control cost.</p>
+        </div>
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h10M4 18h16"/></svg>
+          <h3>Works with what you already run</h3>
+          <p>A Vector-compatible HTTP endpoint. Point your existing log shipper at it, no new agent, no code changes.</p>
+        </div>
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+          <h3>No new infrastructure to run</h3>
+          <p>Hosted by default via sia.storage, so there's no server for you to babysit. Bring your own indexer if you want full control instead.</p>
+        </div>
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 5l-5 7 5 7M16 5l5 7-5 7"/></svg>
+          <h3>Open source, MIT-licensed</h3>
+          <p>Inspect exactly what it does, self-host every part of it, or fork it. Nothing about your archive depends on us staying in business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHO IT'S FOR ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Who it's for</h2>
+        <p>Built for technically capable developers and small teams comfortable with a CLI and a config file.</p>
+      </div>
+      <div class="audience-row">
+        <div class="audience-card">
+          <h4>Solo developers &amp; indie hackers</h4>
+          <p>You probably aren't archiving logs anywhere today. This gives you real, tamper-evident archival for close to nothing.</p>
+        </div>
+        <div class="audience-card">
+          <h4>Teams with audit or compliance needs</h4>
+          <p>You need to prove logs weren't altered after the fact, not just store them somewhere. That's what the hash chain is for.</p>
+        </div>
+        <div class="audience-card">
+          <h4>Sia ecosystem developers</h4>
+          <p>You're already using Sia. ObsidianLog is a natural addition to your existing workflow.</p>
+        </div>
+        <div class="audience-card">
+          <h4>Privacy-first &amp; Web3-native teams</h4>
+          <p>Owning your own data instead of trusting a vendor with it isn't just a preference, it's the whole point.</p>
+        </div>
+        <div class="audience-card">
+          <h4>Open source maintainers</h4>
+          <p>A cheap, durable place to keep CI logs, release history, and telemetry around for good, not just a few weeks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>One pipeline, four commands. Here's what happens to a log line, start to finish, and exactly what each command does.</p>
+      </div>
+
+      <div class="pipeline">
+        <span class="step">Your app writes logs</span><span class="arrow">&rarr;</span>
+        <span class="step">Vector ships them</span><span class="arrow">&rarr;</span>
+        <span class="step">ObsidianLog encrypts &amp; chains</span><span class="arrow">&rarr;</span>
+        <span class="step">Archived on Sia</span><span class="arrow">&rarr;</span>
+        <span class="step">Searchable anytime</span>
+      </div>
+
+      <div class="tabs">
+        <div class="tab-buttons" role="tablist">
+          <button class="tab-btn active" data-tab="init">1. Set up</button>
+          <button class="tab-btn" data-tab="serve">2. Start listening</button>
+          <button class="tab-btn" data-tab="query">3. Search your archive</button>
+          <button class="tab-btn" data-tab="verify">4. Prove nothing changed</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="init">
+          <span class="term">obsidianlog init</span>
+          <p class="what">Run this once. A short wizard generates your encryption key, asks where you want data stored (locally to try it out, or on Sia for the real thing), and saves your configuration. Nothing here requires you to understand Sia, blockchains, or wallets.</p>
+          <div class="code-block">$ obsidianlog init
+<span class="comment"># … a few short prompts …</span>
+<span class="out">obsidianlog initialized.
+  config:      ~/.config/obsidianlog/config.toml
+  credentials: the OS keychain</span></div>
+        </div>
+
+        <div class="tab-panel" data-panel="serve">
+          <span class="term">obsidianlog serve</span>
+          <p class="what">Starts a small local server that listens for log batches from your existing log shipper (like Vector) and runs them through the pipeline automatically: parse, compress, encrypt, hash-chain, archive. Leave it running in the background.</p>
+          <div class="code-block">$ obsidianlog serve
+<span class="comment"># listening on http://127.0.0.1:7080/ingest</span></div>
+        </div>
+
+        <div class="tab-panel" data-panel="query">
+          <span class="term">obsidianlog query</span>
+          <p class="what">Looks up archived logs by time range, service name, log level, or keyword, decrypts only the matching entries, and prints them back to you. It never has to download your entire archive to answer a question.</p>
+          <div class="code-block">$ obsidianlog query --service api --level error --from 24h
+
+<span class="out">2026-07-06T10:00:00Z  api  error  -  connection timeout after 30s</span></div>
+        </div>
+
+        <div class="tab-panel" data-panel="verify">
+          <span class="term">obsidianlog verify</span>
+          <p class="what">Walks the entire cryptographic hash chain, every chunk, in order, and confirms each one is exactly as it was when it was written. If even one byte anywhere was altered or deleted, this catches it and tells you exactly where.</p>
+          <div class="code-block">$ obsidianlog verify
+
+<span class="out">OK   api: 1,204 chunk(s) verified, chain intact</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARISON ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How this compares to traditional log storage</h2>
+        <p>The difference isn't features, it's who's actually in control of your data.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr><th>&nbsp;</th><th>AWS Glacier / Datadog / Elastic</th><th>ObsidianLog</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Who holds your data</th><td class="old">The vendor's servers, under their access policies</td><td class="new">Encrypted on your machine first; only you hold the key</td></tr>
+            <tr><th>Cost at scale</th><td class="old">Billed per GB per month, teams often delete logs early to control cost</td><td class="new">A fraction of the cost, plus ~90–97% compression on log data</td></tr>
+            <tr><th>Tamper-evidence</th><td class="old">You take the vendor's word for it</td><td class="new">Cryptographically provable, on demand, with <code>obsidianlog verify</code></td></tr>
+            <tr><th>Lock-in</th><td class="old">Proprietary storage and APIs, hard to migrate away from</td><td class="new">Open source (MIT). Your data, your keys, exportable anytime</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section class="section" id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Roadmap</h2>
+        <p>ObsidianLog is planned as a three-phase project, exactly as proposed to the Sia Foundation.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-phase">
+          <div class="tl-phase-head" style="--phase-color: var(--phase-1)">
+            <span class="tl-phase-tag">Phase 1</span>
+            <h3>MVP</h3>
+            <p class="tl-phase-sub">The core pipeline, CLI, and Sia integration — shipped</p>
+          </div>
+          <div class="tl-snake" style="--phase-color: var(--phase-1)">
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Storage engine</h4><p>Compression, encryption, hash-chaining</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Ingest server</h4><p>Vector-compatible HTTP endpoint</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>CLI tools</h4><p><code>init</code>, <code>query</code>, <code>verify</code></p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Cross-platform builds</h4><p>Linux, macOS, Windows + Docker</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Sia integration</h4><p>Hosted by default, or bring your own</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Documentation</h4><p>Full site with hands-on tutorials</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Example integrations</h4><p>Grafana and SIEM exports</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Published</h4><p>Live on crates.io</p></div>
+          </div>
+          <div class="tl-shipped"><span class="tl-shipped-pill">&#9733; Shipped</span></div>
+        </div>
+
+        <div class="tl-phase">
+          <div class="tl-phase-head" style="--phase-color: var(--phase-2)">
+            <span class="tl-phase-tag">Phase 2</span>
+            <h3>Full Product</h3>
+            <p class="tl-phase-sub">Search, integrations, and a web UI — next</p>
+          </div>
+          <div class="tl-snake" style="--phase-color: var(--phase-2)">
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Search</h4><p>Full-text, fuzzy, anomaly detection</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Grafana plugin</h4><p>Plus Fluentd and Logstash</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Batch import</h4><p>From S3 and CloudWatch</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Signed exports</h4><p>Plus a retention policy engine</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Web UI</h4><p>Search, timeline, health dashboard</p></div>
+          </div>
+        </div>
+
+        <div class="tl-phase">
+          <div class="tl-phase-head" style="--phase-color: var(--phase-3)">
+            <span class="tl-phase-tag">Phase 3</span>
+            <h3>Commercial</h3>
+            <p class="tl-phase-sub">Sustaining the project, without gating the core — later</p>
+          </div>
+          <div class="tl-snake" style="--phase-color: var(--phase-3)">
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Hosted gateway</h4><p>Pay in USD, no Siacoin needed</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Enterprise tier</h4><p>SLA, SSO, compliance support</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Dashboard</h4><p>Usage, cost, storage health</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>SIEM forwarding</h4><p>Splunk, IBM QRadar</p></div>
+            <div class="tl-stop"><span class="tl-dot"></span><h4>Core stays open</h4><p>MIT-licensed, always</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Questions people actually ask</h2>
+        <p>If something's still unclear after this, that's worth telling us.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Does ObsidianLog replace Datadog, Grafana, or my existing monitoring stack?</summary>
+          <p>No, it sits alongside them. Datadog, Grafana, and ELK stay your "hot" tier for active, real-time monitoring. ObsidianLog is the "cold" tier: once logs aren't being actively watched anymore, they get archived somewhere cheap and permanent instead of deleted, and stay encrypted and verifiable so you can still trust and search them years later.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is Sia, and do I need to understand it to use this?</summary>
+          <p>Sia is a decentralized cloud storage network: instead of one company like AWS owning the servers, your data is spread redundantly across many independent storage providers, encrypted so none of them can read it. ObsidianLog handles the Sia-specific parts for you. By default, <code>obsidianlog init</code> connects to a hosted service (sia.storage) that manages the underlying storage contracts, so you don't need to understand Sia's internals to get started.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is my data actually private, or can ObsidianLog read it?</summary>
+          <p>Your logs are encrypted with AES-256-GCM on your own machine before anything is sent anywhere. The key is generated locally and stored in your OS keychain, it's never transmitted to Sia, to a storage host, or to us. Nobody but you can decrypt your archived logs, by design, not by policy.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I know my archived logs haven't been tampered with?</summary>
+          <p>Every log chunk is SHA-256 hash-chained to the one before it, a lightweight, private version of the same idea behind a blockchain. Run <code>obsidianlog verify</code> any time, and it walks the entire chain and tells you immediately if a single byte anywhere has been altered, deleted, or reordered.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much does this actually cost?</summary>
+          <p>ObsidianLog itself is free and open source (MIT license). You only pay for the underlying Sia storage you use, which is typically a fraction of the equivalent cost on AWS, Datadog, or Elastic, especially after compression, which usually shrinks log data by 90 to 97 percent.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need to know Rust, or how blockchains work?</summary>
+          <p>No. You download a ready-to-run binary (or use the Docker image), run one setup command, and point your existing log shipper at it. There's no Rust toolchain to install, no smart contracts to write, and no crypto wallet to manage directly.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I self-host the whole thing instead of using the hosted default?</summary>
+          <p>Yes. ObsidianLog can connect to any indexd deployment, including one you run yourself, if you want full control over every part of the stack instead of the hosted default.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUILT IN THE OPEN ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Built in the open</h2>
+        <p>Every decision, every bug, every fix is public. That's the point.</p>
+      </div>
+      <div class="oss-grid">
+        <div class="oss-card">
+          <h3>Contribute</h3>
+          <p>Read the code, fix something, or add a feature. Every PR is reviewed in the open.</p>
+          <ul>
+            <li><a href="https://github.com/emmaglorypraise/ObsidianLog/blob/main/CONTRIBUTING.md">Contributing guide &rarr;</a></li>
+            <li><a href="https://github.com/emmaglorypraise/ObsidianLog/issues/new?template=feature_request.yml">Suggest a feature &rarr;</a></li>
+          </ul>
+        </div>
+        <div class="oss-card">
+          <h3>Community</h3>
+          <p>Open-ended questions, ideas, or just want to see what others are building with it.</p>
+          <ul>
+            <li><a href="https://github.com/emmaglorypraise/ObsidianLog/discussions">Join the discussion &rarr;</a></li>
+            <li><a href="https://github.com/emmaglorypraise/ObsidianLog">Star the repo &rarr;</a></li>
+          </ul>
+        </div>
+        <div class="oss-card">
+          <h3>Feedback</h3>
+          <p>Tried it? Good or bad, real feedback from real use is what makes this better.</p>
+          <ul>
+            <li><a href="https://github.com/emmaglorypraise/ObsidianLog/issues/new?template=feedback.yml">Tell us how it went &rarr;</a></li>
+            <li><a href="https://github.com/emmaglorypraise/ObsidianLog/issues/new?template=bug_report.yml">Report a bug &rarr;</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats-strip">
+    <div class="wrap">
+      <div class="stats-row" id="stats-row">
+        <div>
+          <div class="stat-num" id="stat-stars">—</div>
+          <div class="stat-label">GitHub stars</div>
+        </div>
+        <div>
+          <div class="stat-num" id="stat-downloads">—</div>
+          <div class="stat-label">Release downloads</div>
+        </div>
+        <div>
+          <div class="stat-num" id="stat-crates">—</div>
+          <div class="stat-label">crates.io downloads</div>
+        </div>
+        <div>
+          <div class="stat-num">MIT</div>
+          <div class="stat-label">Free &amp; open source, forever</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final-cta">
+    <div class="wrap">
+      <h2>Your logs deserve better than a 30-day retention window.</h2>
+      <p>Set up takes under 15 minutes, and the local backend needs nothing but your machine to try.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://docs.obsidianlog.com/get-started/quickstart">Get Started</a>
+        <a class="btn btn-secondary" href="https://github.com/emmaglorypraise/ObsidianLog">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-row">
+        <a href="#"><img src="assets/obsidianlog-wordmark-dark.png" alt="ObsidianLog" style="height:20px;"></a>
+        <ul class="footer-links">
+          <li><a href="https://docs.obsidianlog.com">Documentation</a></li>
+          <li><a href="https://github.com/emmaglorypraise/ObsidianLog">GitHub</a></li>
+          <li><a href="https://crates.io/crates/obsidianlog-cli">crates.io</a></li>
+          <li><a href="https://github.com/emmaglorypraise/ObsidianLog/blob/main/LICENSE">MIT License</a></li>
+        </ul>
+      </div>
+      <p class="footer-fine">&copy; 2026 ObsidianLog. Open source under the MIT license. This project is supported by a <a href="https://sia.tech/grants">Sia Foundation</a> grant.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
