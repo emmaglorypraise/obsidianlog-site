@@ -85,7 +85,7 @@
         <div class="feature-card">
           <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
           <h3>Provably untouched</h3>
-          <p>Every entry is SHA-256 hash-chained to the one before it. Run <code>obsidianlog verify</code> any time and know immediately if anything was altered.</p>
+          <p>Every chunk of logs is SHA-256 hash-chained to the one before it. Run <code>obsidianlog verify</code> any time and know immediately if an archived chunk was altered.</p>
         </div>
         <div class="feature-card">
           <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V5m0 14h16M8 15l3-3 3 2 4-6"/></svg>
@@ -194,7 +194,7 @@
 
         <div class="tab-panel" data-panel="verify">
           <span class="term">obsidianlog verify</span>
-          <p class="what">Walks the entire cryptographic hash chain, every chunk, in order, and confirms each one is exactly as it was when it was written. If even one byte anywhere was altered or deleted, this catches it and tells you exactly where.</p>
+          <p class="what">Walks the entire cryptographic hash chain, every chunk, in order, and confirms each one is exactly as it was when it was written. Change one byte in an archived chunk, or delete or reorder one, and it tells you exactly where. <a href="https://docs.obsidianlog.com/cli/verify#what-it-checks">See what it checks</a>.</p>
           <div class="code-block">$ obsidianlog verify
 
 <span class="out">OK   api: 1,204 chunk(s) verified, chain intact</span></div>
@@ -218,7 +218,7 @@
           <tbody>
             <tr><th>Who holds your data</th><td class="old">The vendor's servers, under their access policies</td><td class="new">Encrypted on your machine first; only you hold the key</td></tr>
             <tr><th>Cost at scale</th><td class="old">Billed per GB per month, teams often delete logs early to control cost</td><td class="new">A fraction of the cost, plus ~90–97% compression on log data</td></tr>
-            <tr><th>Tamper-evidence</th><td class="old">You take the vendor's word for it</td><td class="new">Cryptographically provable, on demand, with <code>obsidianlog verify</code></td></tr>
+            <tr><th>Tamper-evidence</th><td class="old">You take the vendor's word for it</td><td class="new"><a href="https://docs.obsidianlog.com/cli/verify#what-it-checks">Cryptographically provable</a>, on demand, with <code>obsidianlog verify</code></td></tr>
             <tr><th>Lock-in</th><td class="old">Proprietary storage and APIs, hard to migrate away from</td><td class="new">Open source (MIT). Your data, your keys, exportable anytime</td></tr>
           </tbody>
         </table>
@@ -308,7 +308,7 @@
         </details>
         <details class="faq-item">
           <summary>How do I know my archived logs haven't been tampered with?</summary>
-          <p>Every log chunk is SHA-256 hash-chained to the one before it, a lightweight, private version of the same idea behind a blockchain. Run <code>obsidianlog verify</code> any time, and it walks the entire chain and tells you immediately if a single byte anywhere has been altered, deleted, or reordered.</p>
+          <p>Every log chunk is SHA-256 hash-chained to the one before it, a lightweight, private version of the same idea behind a blockchain. Run <code>obsidianlog verify</code> any time, and it walks the entire chain and tells you immediately if any archived chunk has been altered, deleted, or reordered, even by a single byte. <a href="https://docs.obsidianlog.com/cli/verify#what-it-checks">Here's exactly what it checks</a>.</p>
         </details>
         <details class="faq-item">
           <summary>How much does this actually cost?</summary>
